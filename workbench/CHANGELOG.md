@@ -1,5 +1,9 @@
 # Semantic Workbench Helm Chart Changelog
 
+## Version 1.1.2
+
+- Bumped the version of the Semantic Workbench application to `2.5.1`.
+
 ## Version 1.1.1
 
 > [!WARNING]

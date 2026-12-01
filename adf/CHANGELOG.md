@@ -1,5 +1,9 @@
 # ADF Helm Chart Changelog
 
+## Version 1.1.2
+
+- Bumped the version of the ADF application to `1.9.1`.
+
 ## Version 1.1.1
 
 > [!WARNING]

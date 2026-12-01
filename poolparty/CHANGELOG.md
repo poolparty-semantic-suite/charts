@@ -1,5 +1,10 @@
 # Graph Modeling (PoolParty) Helm Chart Changelog
 
+## Version 1.1.3
+
+- Updates Graph Modeling (PoolParty) to **10.3.4**. The dependencies are also updated, Keycloak to **2.6.3** and
+  Elasticsearch to **9.5.7**.
+
 ## Version 1.1.2
 
 > [!WARNING]
