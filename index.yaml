@@ -2,6 +2,32 @@ apiVersion: v1
 entries:
   adf:
   - apiVersion: v2
+    appVersion: 1.9.1
+    created: "2026-12-01T10:55:34.223370838Z"
+    description: 'The PoolParty Application Development Framework (ADF) is a low-code
+      development framework for the PoolParty Semantic Suite. The framework works
+      on top of the PoolParty API and allows you to easily create and train semantic
+      AI applications. '
+    digest: f4a7c7fc4bd39ea375b5e5c0583a4c05a91f9fb22214e384199d3bb66deecc41
+    home: https://help.poolparty.biz/application-development-framework/index.html?lang=en
+    icon: https://www.poolparty.biz/wp-content/uploads/2017/04/pp_logo.svg
+    keywords:
+    - graphwise
+    - poolparty
+    - graphdb
+    - semantic
+    kubeVersion: ^1.34.0-0
+    maintainers:
+    - email: dnd@graphwise.ai
+      name: Graphwise
+    name: adf
+    sources:
+    - https://github.com/poolparty-semantic-suite/charts
+    type: application
+    urls:
+    - https://github.com/poolparty-semantic-suite/charts/releases/download/adf-1.1.2/adf-1.1.2.tgz
+    version: 1.1.2
+  - apiVersion: v2
     appVersion: 1.9.0
     created: "2026-11-20T11:27:13.24868847Z"
     description: 'The PoolParty Application Development Framework (ADF) is a low-code
@@ -210,6 +236,29 @@ entries:
     - https://github.com/poolparty-semantic-suite/charts/releases/download/adf-0.1.0/adf-0.1.0.tgz
     version: 0.1.0
   graphviews:
+  - apiVersion: v2
+    appVersion: 1.0.2
+    created: "2026-12-01T10:55:34.382237747Z"
+    description: With PoolParty GraphViews you can discover the many hidden connections,
+      develop a view of the big picture and view your data with the help of graph
+      visualizations.
+    digest: 6fa49e460d6f727ddff58aa7db0b97de6656ff1611011db2ade3d88af3a6e2de
+    home: https://help.poolparty.biz/pp2024r1/en/user-guide-for-knowledge-engineers/add-on/poolparty-graphviews.html
+    keywords:
+    - graphwise
+    - poolparty
+    - visualization
+    kubeVersion: ^1.34.0-0
+    maintainers:
+    - email: dnd@graphwise.ai
+      name: Graphwise
+    name: graphviews
+    sources:
+    - https://github.com/poolparty-semantic-suite/charts
+    type: application
+    urls:
+    - https://github.com/poolparty-semantic-suite/charts/releases/download/graphviews-0.2.2/graphviews-0.2.2.tgz
+    version: 0.2.2
   - apiVersion: v2
     appVersion: 1.0.1
     created: "2026-11-20T11:27:13.423962311Z"
@@ -458,6 +507,30 @@ entries:
     - https://github.com/poolparty-semantic-suite/charts/releases/download/mirror-app-0.1.0/mirror-app-0.1.0.tgz
     version: 0.1.0
   poolparty:
+  - apiVersion: v2
+    appVersion: 10.3.4
+    created: "2026-12-01T10:55:34.573864462Z"
+    description: 'PoolParty is a semantic middleware, it tackles the ever-growing
+      problems associated with unstructured data, language ambiguity, and data silos. '
+    digest: 5a0b18858682a0f7f188e1fb915898739e69385555c84c6fbec041102b1bff40
+    home: https://www.poolparty.biz/
+    icon: https://www.poolparty.biz/wp-content/uploads/2017/04/pp_logo.svg
+    keywords:
+    - graphwise
+    - poolparty
+    - graphdb
+    - semantic
+    kubeVersion: ^1.34.0-0
+    maintainers:
+    - email: dnd@graphwise.ai
+      name: Graphwise
+    name: poolparty
+    sources:
+    - https://github.com/poolparty-semantic-suite/charts
+    type: application
+    urls:
+    - https://github.com/poolparty-semantic-suite/charts/releases/download/poolparty-1.1.3/poolparty-1.1.3.tgz
+    version: 1.1.3
   - apiVersion: v2
     appVersion: 10.3.3
     created: "2026-11-20T11:27:13.614010221Z"
@@ -843,6 +916,30 @@ entries:
     - https://github.com/poolparty-semantic-suite/charts/releases/download/poolparty-0.1.0/poolparty-0.1.0.tgz
     version: 0.1.0
   semantic-workbench:
+  - apiVersion: v2
+    appVersion: 2.5.1
+    created: "2026-12-01T10:55:34.777633641Z"
+    description: 'The Workbench supports subject matter experts in finding the optimal
+      combination of parameters for inference tagging and semantic recommender features. '
+    digest: 242578de5d45cfdf19098893ca6217e8164f46c03bd4a821a6d79ce1907e2e29
+    home: https://help.poolparty.biz/en/poolparty-quick-start-guides/poolparty-workbench-at-a-glance.html
+    icon: https://www.poolparty.biz/wp-content/uploads/2017/04/pp_logo.svg
+    keywords:
+    - graphwise
+    - poolparty
+    - graphdb
+    - semantic
+    kubeVersion: ^1.34.0-0
+    maintainers:
+    - email: dnd@graphwise.ai
+      name: Graphwise
+    name: semantic-workbench
+    sources:
+    - https://github.com/poolparty-semantic-suite/charts
+    type: application
+    urls:
+    - https://github.com/poolparty-semantic-suite/charts/releases/download/semantic-workbench-1.1.2/semantic-workbench-1.1.2.tgz
+    version: 1.1.2
   - apiVersion: v2
     appVersion: 2.5.0
     created: "2026-11-20T11:27:13.796631692Z"
@@ -1266,4 +1363,4 @@ entries:
     urls:
     - https://github.com/poolparty-semantic-suite/charts/releases/download/unified-views-0.1.0/unified-views-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-25T10:59:48.373170589Z"
+generated: "2026-12-01T10:55:34.777789336Z"
