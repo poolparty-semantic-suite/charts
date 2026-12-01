@@ -1,5 +1,9 @@
 # GraphViews Helm Chart Changelog
 
+## Version 0.2.2
+
+- Updates the GraphViews application version to `1.0.2`.
+
 ## Version 0.2.1
 
 > [!WARNING]

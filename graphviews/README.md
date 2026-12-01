@@ -1,8 +1,8 @@
 # Helm Chart for GraphViews
 
 [![CI - Pull Request](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml/badge.svg)](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml)
-![Version: 0.2.1](https://img.shields.io/badge/Version-0.2.1-informational?style=flat-square)
-![AppVersion: 1.0.1](https://img.shields.io/badge/AppVersion-1.0.1-informational?style=flat-square)
+![Version: 0.2.2](https://img.shields.io/badge/Version-0.2.2-informational?style=flat-square)
+![AppVersion: 1.0.2](https://img.shields.io/badge/AppVersion-1.0.2-informational?style=flat-square)
 
 Welcome to the official [Helm](https://helm.sh/) chart repository for [GraphViews](https://help.poolparty.biz/pp2024r1/en/user-guide-for-knowledge-engineers/add-on/poolparty-graphviews.html)!
 This Helm chart makes it easy to deploy and manage GraphViews on your [Kubernetes](https://kubernetes.io/) cluster.
@@ -27,7 +27,7 @@ The table bellow highlights the version mapping between the Helm chart and Graph
 | Helm chart version | GraphViews version | Notes |
 |--------------------|--------------------|-------|
 | 0.1.x              | 1.0.0              |       |
-| 0.2.x              | 1.0.1              |       |
+| 0.2.x              | 1.0.x              |       |
 
 # Prerequisites
 
