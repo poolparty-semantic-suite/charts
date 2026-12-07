@@ -138,6 +138,11 @@ configuration:
   # Example:
   # properties:
   #    PP_URL: http://poolparty:8081
+  #    KEYCLOAK_PUBLIC_URL: http://keycloak.127.0.0.1.nip.io/auth
+  #    KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
+  #    KEYCLOAK_REALM: poolparty
+  #
+  # Review ./examples/values.yaml for a minimal set of configuration values.
   properties:
     PP_URL: http://poolparty.127.0.0.1.nip.io
 
@@ -149,8 +154,7 @@ configuration:
   # existingSecret: my-graphviews-secret-properties
   #
   # Example fields in the secret:
-  # pp.username: user
-  # pp.password: graphviews
+  # GRAPHVIEWS_OAUTH2_CLIENT_SECRET: <secret of the dedicated graphviews Keycloak client>
   existingSecret: ""
 
   # GraphViews configurations settings to use instead of the ones defined into the default

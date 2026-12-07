@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: ontotext/poolparty-keycloak:2.6.3
+          image: ontotext/poolparty-keycloak:2.7.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: https
@@ -53,6 +53,30 @@ spec:
               value: "l6yY4Hwg3SYxT8X0H6BfH8PEO93ImHQ9"
             - name: RECOMMENDER_KEYCLOAK_LOGIN_CLIENTSECRET
               value: "0BpHzFUP68dOSodTVsUjUuTSuP0AZjpa"
+            # Secrets for the dedicated addon clients, provisioned by the 2.7.0 migration.
+            # Must match the client secret configured in the respective addon chart.
+            - name: ADF_KEYCLOAK_LOGIN_CLIENTSECRET
+              value: "IQzr2Zf8dNOWHBB0CsXQTv4pCYGeiyBI"
+            - name: SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET
+              value: "j4Rd2K4sRbKtaLkF9BjiV37itZvDrFCS"
+            - name: GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET
+              value: "Ijc0IlqsrYKnEgmR8DTv4kKTdHlf6Xan"
+            # Optional: group paths that receive the addon "user" client role during the 2.7.0 migration.
+            # When omitted, the migration falls back to /ADF_Users, /SemanticWorkbench_Users and /GraphViews_Users.
+            # - name: ADF_MIGRATION_USER_GROUP_PATH
+            #   value: "/ADF_Users"
+            # - name: SEMANTIC_WORKBENCH_MIGRATION_USER_GROUP_PATH
+            #   value: "/SemanticWorkbench_Users"
+            # - name: GRAPHVIEWS_MIGRATION_USER_GROUP_PATH
+            #   value: "/GraphViews_Users"
+            # Optional: comma-separated usernames that are assigned to the respective addon user group during the
+            # 2.7.0 migration.
+            # - name: ADF_MIGRATION_USERS
+            #   value: "user1,user2"
+            # - name: SEMANTIC_WORKBENCH_MIGRATION_USERS
+            #   value: "user1,user2"
+            # - name: GRAPHVIEWS_MIGRATION_USERS
+            #   value: "user1,user2"
             - name: GRAPHDB_PUBLIC_URL
               value: "[GRAPHDB_URL]"
             - name: JAVA_OPTS_APPEND
