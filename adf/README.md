@@ -1,8 +1,8 @@
 # Helm Chart for ADF
 
 [![CI - Pull Request](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml/badge.svg)](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml)
-![Version: 1.1.2](https://img.shields.io/badge/Version-1.1.2-informational?style=flat-square)
-![AppVersion: 1.9.1](https://img.shields.io/badge/AppVersion-1.9.1-informational?style=flat-square)
+![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square)
+![AppVersion: 1.10.0](https://img.shields.io/badge/AppVersion-1.10.0-informational?style=flat-square)
 
 Welcome to the official [Helm](https://helm.sh/) chart repository for
 [ADF](https://help.poolparty.biz/en/poolparty-application-development-framework-documentation.html)! 
@@ -76,7 +76,14 @@ configuration:
     POOLPARTY_URL: http://poolparty.example.com
     KEYCLOAK_PUBLIC_URL: http://keycloak.example.com/auth
     KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
+    ADF_OAUTH2_CLIENT_SECRET: <adf-client-secret>
 ```
+
+> [!NOTE]
+> Starting with ADF `1.10` (chart `2.0.0`), ADF authenticates with its own dedicated `adf` Keycloak client, provisioned
+> by `poolparty-keycloak` `2.7.0`. The `ADF_OAUTH2_CLIENT_SECRET` must match the `ADF_KEYCLOAK_LOGIN_CLIENTSECRET`
+> configured in Keycloak. It is recommended to provide it through `configuration.propertiesOverrides.existingSecret`.
+> Users need the `user` role of the `adf` client in order to access ADF. See the [Migration Guide](UPGRADE.md).
 
 ### Provisioning Additional Properties and Settings
 

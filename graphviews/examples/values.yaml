@@ -1,0 +1,29 @@
+configuration:
+  # The URL at which the GraphViews application is accessible.
+  externalUrl: http://graphviews.127.0.0.1.nip.io/GraphViews
+
+  properties:
+    # The URL of PoolParty. Note that this address should not contain the /PoolParty context path.
+    PP_URL: http://poolparty.127.0.0.1.nip.io
+
+    # The public URL of the Keycloak.
+    KEYCLOAK_PUBLIC_URL: http://keycloak.127.0.0.1.nip.io/auth
+
+    # The internal URL of the Keycloak in the cluster.
+    # Format: http://<service-name>.<namespace>:<port>/<context-path>
+    KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
+
+    # The Keycloak realm used by PoolParty.
+    KEYCLOAK_REALM: poolparty
+
+    # The client secret of the dedicated "graphviews" Keycloak client (provisioned by poolparty-keycloak 2.7.0+).
+    # Must match GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET configured in Keycloak.
+    # Consider using secret passed through "configuration.existingSecret" or "extraEnvFrom".
+    GRAPHVIEWS_OAUTH2_CLIENT_SECRET: Ijc0IlqsrYKnEgmR8DTv4kKTdHlf6Xan
+
+    # Optional: enables inbound HTTP Basic Authentication for legacy machine-to-machine integrations.
+    # Disabled by default.
+    # GRAPHVIEWS_BASIC_AUTH_ENABLED: "true"
+
+    # Optional: controls the inbound security filter of GraphViews. Default: true.
+    # GRAPHVIEWS_SECURITY_FILTER_DISABLED: "true"

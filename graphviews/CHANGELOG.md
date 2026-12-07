@@ -1,5 +1,18 @@
 # GraphViews Helm Chart Changelog
 
+## Version 0.3.0
+
+> [!CAUTION]
+> This version requires configuration changes and `poolparty-keycloak` **2.7.0**.
+
+- Updates the GraphViews application version to `1.1.0`.
+- GraphViews now uses its own dedicated `graphviews` Keycloak client. The static PoolParty credentials (`PP_USERNAME`,
+  `PP_PASSWORD`) are replaced by Keycloak configuration (`KEYCLOAK_PUBLIC_URL`, `KEYCLOAK_INTERNAL_URL`,
+  `KEYCLOAK_REALM`, `GRAPHVIEWS_OAUTH2_CLIENT_SECRET`). Check the [Migration Guide](./UPGRADE.md) or the
+  [examples](./examples) for more details.
+- Documented the optional `GRAPHVIEWS_BASIC_AUTH_ENABLED` and `GRAPHVIEWS_SECURITY_FILTER_DISABLED` configurations.
+- Added [examples](./examples) with the minimal set of configurations.
+
 ## Version 0.2.2
 
 - Updates the GraphViews application version to `1.0.2`.
