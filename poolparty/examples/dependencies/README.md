@@ -28,5 +28,10 @@ Check the example YAML file for the available variables.
 
 ### Migration
 
-If you are migrating from lower version to `ontotext/poolparty-keycloak:2.6.0`, please refer to
-[poolparty/UPGRADE.md](../../UPGRADE.md) for more details and available configurations.
+If you are migrating from lower version to `ontotext/poolparty-keycloak:2.6.0` or `ontotext/poolparty-keycloak:2.7.0`,
+please refer to [poolparty/UPGRADE.md](../../UPGRADE.md) for more details and available configurations.
+
+Starting with `2.7.0`, the image provisions dedicated clients for the addons (`adf`, `semantic-workbench` and
+`graphviews`), together with their audience scopes and default user groups. The secrets for these clients are provided
+via `ADF_KEYCLOAK_LOGIN_CLIENTSECRET`, `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET` and
+`GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET` and must match the secrets configured in the respective addon charts.

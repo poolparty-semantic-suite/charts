@@ -5,6 +5,61 @@
 > for the Elasticsearch and Keycloak, depending on the versions you are using.  
 > See sections `Helm Chart 0.3.0 (App 10.2)` and `Helm Chart 1.0.0 (App 10.3)`.
 
+## Helm Chart 1.2.0 (App 10.4)
+
+Version **1.2.0** of the chart updates Graph Modeling (PoolParty) to **10.4.0**. It requires the custom **Keycloak image**
+to be updated to **2.7.0**.
+
+Keycloak **2.7.0** automatically provisions dedicated clients for the addons - `adf`, `semantic-workbench` and
+`graphviews`, together with their audience scopes and default user groups. The addons no longer use the shared `ppt`
+client (ADF, Semantic Workbench) or static Graph Modeling credentials (GraphViews). Instead, each one authenticates with
+its own client.
+
+> [!IMPORTANT]
+> Update Keycloak to **2.7.0** before updating the addon charts (ADF `2.0.0`, Semantic Workbench `2.0.0`,
+> GraphViews `0.3.0`). The addons require their dedicated clients to exist in the realm.
+
+### Keycloak Configuration Changes
+
+**New**
+
+- `ADF_KEYCLOAK_LOGIN_CLIENTSECRET` - a secret to set for the `adf` client. Must match `ADF_OAUTH2_CLIENT_SECRET`
+  configured in the ADF chart. Recommended, alphanumeric value, 32 characters.
+- `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET` - a secret to set for the `semantic-workbench` client. Must match
+  `WORKBENCH_OAUTH2_CLIENT_SECRET` configured in the Semantic Workbench chart. Recommended, alphanumeric value, 32
+  characters.
+- `GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET` - a secret to set for the `graphviews` client. Must match
+  `GRAPHVIEWS_OAUTH2_CLIENT_SECRET` configured in the GraphViews chart. Recommended, alphanumeric value, 32 characters.
+
+**Migration Specific (Optional)**
+
+Access to ADF, Semantic Workbench and GraphViews requires the `user` client role of the respective client. The 2.7.0
+migration provisions default groups `/ADF_Users`, `/SemanticWorkbench_Users` and `/GraphViews_Users` with these roles and
+automatically assigns the `superadmin` user to them. The following optional configurations allow customizing the
+assignments:
+
+- `ADF_MIGRATION_USER_GROUP_PATH` / `SEMANTIC_WORKBENCH_MIGRATION_USER_GROUP_PATH` /
+  `GRAPHVIEWS_MIGRATION_USER_GROUP_PATH` - path of an existing group that receives the `user` role for the respective
+  client. When not set, the migration uses its internal fallback group (`/ADF_Users`, `/SemanticWorkbench_Users`,
+  `/GraphViews_Users`).
+- `ADF_MIGRATION_USERS` / `SEMANTIC_WORKBENCH_MIGRATION_USERS` / `GRAPHVIEWS_MIGRATION_USERS` - comma-separated
+  usernames that the migration assigns to the respective application user group.
+
+See [examples/dependencies/keycloak.yaml](examples/dependencies/keycloak.yaml) for an example.
+
+### Step-by-step Migration
+
+The migration follows the same steps as described in [Helm Chart 1.0.0 (App 10.3)](#helm-chart-100-app-103), using
+`ontotext/poolparty-keycloak:2.7.0` and `ontotext/poolparty:10.4.0`:
+
+1. Add the new client secrets to the Keycloak configuration.
+2. Scale down Graph Modeling to `0` and Keycloak to `1` replica.
+3. Bump the Keycloak image to `2.7.0`, apply the changes and trace the log until the migration completes.
+4. Scale Keycloak back to the desired number of replicas.
+5. Update the Graph Modeling chart to `1.2.0` and scale it back.
+6. Update the addon charts and configure their dedicated client secrets. Refer to the migration guides of
+   [ADF](../adf/UPGRADE.md), [Semantic Workbench](../workbench/UPGRADE.md) and [GraphViews](../graphviews/UPGRADE.md).
+
 ## Helm Chart 1.0.0 (App 10.3)
 
 Updating to version **1.0.0** of the Graph Modeling (ex. PoolParty) chart requires several modifications of the

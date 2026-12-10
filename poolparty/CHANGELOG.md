@@ -1,5 +1,16 @@
 # Graph Modeling (PoolParty) Helm Chart Changelog
 
+## Version 1.2.0
+
+> [!CAUTION]
+> This version requires Keycloak **2.7.0**. Check the [Migration Guide](./UPGRADE.md) for more details.
+
+- Updates Graph Modeling (PoolParty) to **10.4.0**. The Keycloak dependency is updated to **2.7.0**.
+- Added the dedicated addon client secrets (`ADF_KEYCLOAK_LOGIN_CLIENTSECRET`,
+  `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET`, `GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET`) to the Keycloak example.
+- Documented the optional Keycloak 2.7.0 migration configurations (`*_MIGRATION_USER_GROUP_PATH`,
+  `*_MIGRATION_USERS`).
+
 ## Version 1.1.3
 
 - Updates Graph Modeling (PoolParty) to **10.3.4**. The dependencies are also updated, Keycloak to **2.6.3** and

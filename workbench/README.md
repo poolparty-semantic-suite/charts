@@ -1,8 +1,8 @@
 # Helm Chart for Semantic Workbench
 
 [![CI - Pull Request](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml/badge.svg)](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml)
-![Version: 1.1.2](https://img.shields.io/badge/Version-1.1.2-informational?style=flat-square)
-![AppVersion: 2.5.1](https://img.shields.io/badge/AppVersion-2.5.1-informational?style=flat-square)
+![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square)
+![AppVersion: 2.6.0](https://img.shields.io/badge/AppVersion-2.6.0-informational?style=flat-square)
 
 Welcome to the official [Helm](https://helm.sh/) chart repository for [Semantic Workbench](https://www.poolparty.biz/)!
 This Helm chart makes it easy to deploy and manage Semantic Workbench on your [Kubernetes](https://kubernetes.io/)
@@ -102,9 +102,16 @@ configuration:
     POOLPARTY_LICENSE_PATH: /usr/share/semantic-workbench/licenses/
     KEYCLOAK_PUBLIC_URL: http://keycloak.example.com/auth
     KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
-    SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET: yaOd67b2HdQ28hmvuWvZMpn3TLrmhZ1u
+    WORKBENCH_OAUTH2_CLIENT_SECRET: <semantic-workbench-client-secret>
     SPRING_DATASOURCE_URL: jdbc:sqlite:/app/data/sqlite_semantic_workbench.db
 ```
+
+> [!NOTE]
+> Starting with Semantic Workbench `2.6` (chart `2.0.0`), the application authenticates with its own dedicated
+> `semantic-workbench` Keycloak client, provisioned by `poolparty-keycloak` `2.7.0`. The `WORKBENCH_OAUTH2_CLIENT_SECRET`
+> must match the `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET` configured in Keycloak. It is recommended to provide it
+> through `configuration.propertiesOverrides.existingSecret`. Users need the `user` role of the `semantic-workbench`
+> client in order to access the application. See the [Migration Guide](UPGRADE.md).
 
 Then install with:
 
