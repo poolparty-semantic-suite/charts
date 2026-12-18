@@ -86,6 +86,8 @@ ADF values.
 `adf.oauth2.client-id` - (optional) the ID of the Keycloak client that ADF uses. Default: `adf`, which is the client
                          created by the Keycloak 2.7.0 migration. Change it only if you use a different client.
 
+`server.servlet.session.cookie.same-site` - (optional) the `SameSite` attribute of the session cookie. Default: `lax`.
+
 `ADF_SECURITY_BASIC_AUTH_ENABLED` - (optional) enables inbound HTTP Basic Authentication on `/api/**` for legacy
                                     machine-to-machine integrations. Default: `false`. It requires Direct Access Grants
                                     enabled on the `adf` Keycloak client, and the calling user needs the `user` role of

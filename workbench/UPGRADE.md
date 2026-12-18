@@ -95,6 +95,8 @@ new client secret, a change of the Semantic Workbench values and a licence with 
 `workbench.oauth2.groups-claim` - (optional) the token claim used to filter the visible PoolParty projects. Default:
                                   `groups`.
 
+`server.servlet.session.cookie.same-site` - (optional) the `SameSite` attribute of the session cookie. Default: `lax`.
+
 `WORKBENCH_SECURITY_BASIC_AUTH_ENABLED` - (optional) enables inbound HTTP Basic Authentication for legacy
                                           machine-to-machine integrations. Default: `false`. It requires Direct Access
                                           Grants enabled on the `semantic-workbench` Keycloak client.

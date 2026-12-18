@@ -25,10 +25,11 @@ the Helm chart.
 The chart has it's own version and it's not the same as the version of ADF.
 The table bellow highlights the version mapping between the Helm chart and ADF.
 
-| Helm chart version | ADF version | Notes                    |
-|--------------------|-------------|--------------------------|
-| 0.1.x              | 1.8.x       |                          |
-| 1.0.x              | 1.9.x       | ⚠️ Configuration changes |
+| Helm chart version | ADF version | Notes                                       |
+|--------------------|-------------|---------------------------------------------|
+| 0.1.x              | 1.8.x       |                                             |
+| 1.0.x              | 1.9.x       | ⚠️ Configuration changes                    |
+| 2.0.x              | 1.10.x      | ⚠️ Keycloak 2.7.0 and configuration changes |
 
 # Prerequisites
 
@@ -74,7 +75,7 @@ The configurations are provided as environment variables to the application, whe
 configuration:
   properties:
     POOLPARTY_URL: http://poolparty.example.com
-    KEYCLOAK_PUBLIC_URL: http://keycloak.example.com/auth
+    KEYCLOAK_PUBLIC_URL: https://keycloak.example.com/auth
     KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
     ADF_OAUTH2_CLIENT_SECRET: <adf-client-secret>
 ```

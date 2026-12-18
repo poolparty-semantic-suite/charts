@@ -5,6 +5,10 @@
 > [!IMPORTANT]
 > GraphViews **1.1** requires `poolparty-keycloak` **2.7.0** or newer. Update Keycloak first, see the
 > [Graph Modeling migration guide](../poolparty/UPGRADE.md).
+>
+> If you enable secured mode, only `superadmin` can use GraphViews by default after the migration. Existing users need
+> the `user` role of the `graphviews` client. Plan the role assignment before you migrate, see
+> [Access modes](#access-modes).
 
 GraphViews **1.1** no longer uses static PoolParty credentials. It authenticates with its own `graphviews` client, which
 the Keycloak **2.7.0** migration creates in the existing realm. The client is used for the browser login, token
@@ -115,6 +119,11 @@ After the migration, manage the group members in the Keycloak administration con
                                     `GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET` configured in Keycloak.
 
 `graphviews.oauth2.client-id` - (optional) the ID of the Keycloak client that GraphViews uses. Default: `graphviews`.
+
+`graphviews.oauth2.groups-claim` - (optional) the token claim that contains the user's groups. Default: `groups`.
+
+`GRAPHVIEWS_HTTP_CONNECT_TIMEOUT` / `GRAPHVIEWS_HTTP_READ_TIMEOUT` - (optional) connect and read timeouts of the
+                                                                    outbound HTTP calls. Defaults: `5s` / `60s`.
 
 `GRAPHVIEWS_SECURITY_FILTER_DISABLED` - (optional) selects the access mode, see [Access modes](#access-modes). Default:
                                         `true`.

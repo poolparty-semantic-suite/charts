@@ -64,7 +64,7 @@ You must have the Poolparty and Keycloak connection configuration in order to st
 configuration:
   properties:
     PP_URL: http://poolparty.example.com
-    KEYCLOAK_PUBLIC_URL: http://keycloak.example.com/auth
+    KEYCLOAK_PUBLIC_URL: https://keycloak.example.com/auth
     KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
     KEYCLOAK_REALM: poolparty
 ```

@@ -27,10 +27,11 @@ the Helm chart.
 The chart has its own version, and it's not the same as the version of Semantic Workbench application.
 The table bellow highlights the version mapping between the Helm chart and Semantic Workbench.
 
-| Helm chart version | Semantic Workbench version  | Notes                    |
-|--------------------|-----------------------------|--------------------------|
-| 0.1.x              | 2.4.x                       |                          |
-| 1.0.x              | 2.5.x                       | ⚠️ Configuration changes |
+| Helm chart version | Semantic Workbench version  | Notes                                       |
+|--------------------|-----------------------------|---------------------------------------------|
+| 0.1.x              | 2.4.x                       |                                             |
+| 1.0.x              | 2.5.x                       | ⚠️ Configuration changes                    |
+| 2.0.x              | 2.6.x                       | ⚠️ Keycloak 2.7.0 and configuration changes |
 
 # Prerequisites
 
@@ -100,7 +101,7 @@ configuration:
   properties:
     POOLPARTY_URL: http://poolparty.example.com
     POOLPARTY_LICENSE_PATH: /usr/share/semantic-workbench/licenses/
-    KEYCLOAK_PUBLIC_URL: http://keycloak.example.com/auth
+    KEYCLOAK_PUBLIC_URL: https://keycloak.example.com/auth
     KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
     WORKBENCH_OAUTH2_CLIENT_SECRET: <semantic-workbench-client-secret>
     SPRING_DATASOURCE_URL: jdbc:sqlite:/app/data/sqlite_semantic_workbench.db
