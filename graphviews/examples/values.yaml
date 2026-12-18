@@ -11,15 +11,11 @@ configuration:
 
     # The internal URL of the Keycloak in the cluster.
     # Format: http://<service-name>.<namespace>:<port>/<context-path>
-    KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
+    # This example assumes that Keycloak runs in the "keycloak" namespace.
+    KEYCLOAK_INTERNAL_URL: http://keycloak.keycloak:8080/auth
 
     # The Keycloak realm used by PoolParty.
     KEYCLOAK_REALM: poolparty
-
-    # The client secret of the dedicated "graphviews" Keycloak client (provisioned by poolparty-keycloak 2.7.0+).
-    # Must match GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET configured in Keycloak.
-    # Consider using secret passed through "configuration.existingSecret" or "extraEnvFrom".
-    GRAPHVIEWS_OAUTH2_CLIENT_SECRET: Ijc0IlqsrYKnEgmR8DTv4kKTdHlf6Xan
 
     # Optional: enables inbound HTTP Basic Authentication for legacy machine-to-machine integrations.
     # Disabled by default.
@@ -27,3 +23,13 @@ configuration:
 
     # Optional: controls the inbound security filter of GraphViews. Default: true.
     # GRAPHVIEWS_SECURITY_FILTER_DISABLED: "true"
+
+    # This example uses plain HTTP. Browsers do not send a Secure cookie over HTTP, so the login would fail.
+    # Remove this line when GraphViews is accessed over HTTPS.
+    GRAPHVIEWS_SESSION_COOKIE_SECURE: "false"
+
+  # The client secret is provided through a Secret, so it is not stored in the generated ConfigMap.
+  # Create it before installing, with the value of
+  # GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET configured in Keycloak:
+  #   kubectl create secret generic graphviews-keycloak-client --from-literal=GRAPHVIEWS_OAUTH2_CLIENT_SECRET='<client secret>'
+  existingSecret: graphviews-keycloak-client

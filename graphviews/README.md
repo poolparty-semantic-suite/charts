@@ -93,8 +93,12 @@ configuration:
   existingSecret: graphviews-keycloak-client
 ```
 
-Users need the `user` role of the `graphviews` client in order to access GraphViews. See the
-[Migration Guide](UPGRADE.md) for more details.
+By default, GraphViews runs in open mode: it does not require a login, and anonymous visitors can list and query the
+projects assigned to the Public group. To require a login and the `user` role of the `graphviews` client, set
+`GRAPHVIEWS_SECURITY_FILTER_DISABLED: "false"`. See [Access modes](UPGRADE.md#access-modes) for details.
+
+GraphViews marks its session cookie as `Secure` by default, so the login works only over HTTPS. For plain-HTTP test
+environments, set `GRAPHVIEWS_SESSION_COOKIE_SECURE: "false"`.
 ### Provisioning Additional Properties and Settings
 
 Most of GraphViews's properties can be passed through `configuration.properties`.

@@ -11,13 +11,16 @@ configuration:
 
     # The internal URL of the Keycloak in the cluster.
     # Format: http://<service-name>.<namespace>:<port>/<context-path>
-    KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
-
-    # The client secret of the dedicated "semantic-workbench" Keycloak client (provisioned by poolparty-keycloak 2.7.0+).
-    # Must match SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET configured in Keycloak.
-    # Consider using secret passed through "configuration.propertiesOverrides.existingSecret" or "extraEnvFrom".
-    WORKBENCH_OAUTH2_CLIENT_SECRET: j4Rd2K4sRbKtaLkF9BjiV37itZvDrFCS
+    # This example assumes that Keycloak runs in the "keycloak" namespace.
+    KEYCLOAK_INTERNAL_URL: http://keycloak.keycloak:8080/auth
 
     # Optional: enables inbound HTTP Basic Authentication for legacy machine-to-machine integrations.
     # Disabled by default.
     # WORKBENCH_SECURITY_BASIC_AUTH_ENABLED: "true"
+
+  # The client secret is provided through a Secret, so it is not stored in the generated ConfigMap.
+  # Create it before installing, with the value of
+  # SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET configured in Keycloak:
+  #   kubectl create secret generic semantic-workbench-keycloak-client --from-literal=WORKBENCH_OAUTH2_CLIENT_SECRET='<client secret>'
+  propertiesOverrides:
+    existingSecret: semantic-workbench-keycloak-client

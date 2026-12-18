@@ -183,6 +183,28 @@ If connections time out or the pods cannot resolve each other, it is likely that
 common issue with Minikube between system restarts or when inappropriate Minikube driver is used. Please refer to
 [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/).
 
+**Redirect to a wrong Keycloak address during login**
+
+If the browser is redirected to an internal or otherwise incorrect Keycloak address during login, set the authorization
+and issuer URIs explicitly to the public Keycloak address:
+
+```yaml
+configuration:
+  properties:
+    spring.security.oauth2.client.provider.keycloak.authorization-uri:
+      https://keycloak.example.com/auth/realms/poolparty/protocol/openid-connect/auth
+    spring.security.oauth2.resourceserver.jwt.issuer-uri: https://keycloak.example.com/auth/realms/poolparty
+```
+
+If you use `configuration.propertiesOverrides.existingConfigmap`, the chart does not render `configuration.properties`.
+Add the two properties to the referenced ConfigMap instead and restart the pod.
+
+**Redirect to a wrong port after login**
+
+If Semantic Workbench redirects to an address with a wrong or missing port after a successful login, check the
+`X-Forwarded-Port` header that the reverse proxy or Ingress controller in front of it sends. The header must contain the
+public port at which Semantic Workbench is accessible, or it must not be sent at all.
+
 **Filesystem provisioning errors (in Multi-Node Minikube Cluster)**
 
 When expanding your Minikube cluster from one to two or more nodes to deploy different Semantic Workbench instances

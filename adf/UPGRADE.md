@@ -55,7 +55,10 @@ ADF values.
    ```
 
 3. Upgrade the release with the updated values file. Do not use `--reuse-values`, because it can retain the removed
-   property from the previous release.
+   property from the previous release. The chart stops with an error if the removed property is still set in
+   `configuration.properties` or `extraEnv`, either as `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` or
+   as `spring.security.oauth2.client.registration.ppt.client-secret`. It cannot detect the property inside an existing
+   Secret or ConfigMap.
 
    ```bash
    helm upgrade adf poolparty-semantic-suite/adf --version 2.0.0 --namespace adf --values values.yaml

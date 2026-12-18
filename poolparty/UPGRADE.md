@@ -34,7 +34,8 @@ its own client.
 
 **Migration Specific (Optional)**
 
-Access to ADF, Semantic Workbench and GraphViews requires the `user` client role of the respective client. The 2.7.0
+Access to ADF and Semantic Workbench, and to GraphViews in secured mode, requires the `user` client role of the
+respective client. The 2.7.0
 migration provisions default groups `/ADF_Users`, `/SemanticWorkbench_Users` and `/GraphViews_Users` with these roles and
 automatically assigns the `superadmin` user to them. The following optional configurations allow customizing the
 assignments:
@@ -53,13 +54,27 @@ See [examples/dependencies/keycloak.yaml](examples/dependencies/keycloak.yaml) f
 The migration follows the same steps as described in [Helm Chart 1.0.0 (App 10.3)](#helm-chart-100-app-103), using
 `ontotext/poolparty-keycloak:2.7.0` and `ontotext/poolparty:10.4.0`:
 
-1. Add the new client secrets to the Keycloak configuration.
-2. Scale down Graph Modeling to `0` and Keycloak to `1` replica.
-3. Bump the Keycloak image to `2.7.0`, apply the changes and trace the log until the migration completes.
-4. Scale Keycloak back to the desired number of replicas.
-5. Update the Graph Modeling chart to `2.0.0` and scale it back.
-6. Update the addon charts and configure their dedicated client secrets. Refer to the migration guides of
+1. Back up the Keycloak database and take a snapshot of Elasticsearch and GraphDB. See
+   [Backup and rollback](#backup-and-rollback).
+2. Add the new client secrets to the Keycloak configuration. The migration cannot complete without all three.
+3. Scale down Graph Modeling to `0` and Keycloak to `1` replica.
+4. Bump the Keycloak image to `2.7.0`, apply the changes and trace the log until the migration completes.
+5. Scale Keycloak back to the desired number of replicas.
+6. Update the Graph Modeling chart to `2.0.0` and scale it back.
+7. Update the Mirror App chart to `1.2.1`. Mirror App `2.7.0` does not work with Graph Modeling `10.4`: it cannot
+   identify the selected project and shows an "Access Denied" message.
+8. Update the addon charts and configure their dedicated client secrets. Refer to the migration guides of
    [ADF](../adf/UPGRADE.md), [Semantic Workbench](../workbench/UPGRADE.md) and [GraphViews](../graphviews/UPGRADE.md).
+
+### Backup and rollback
+
+`helm rollback` restores one release to its previous revision, so roll back each upgraded release separately. It does
+not undo the data changes made during the upgrade:
+
+- **Keycloak.** The 2.7.0 migration changes the realm. To return to Keycloak `2.6.x`, restore the database backup taken
+  before the migration.
+- **Elasticsearch.** Elasticsearch cannot read data written by a newer version. If you upgraded Elasticsearch to `9.6`,
+  you cannot roll it back to `9.5` on the same data. Restore the snapshot instead, or keep Elasticsearch at `9.6`.
 
 ## Helm Chart 1.0.0 (App 10.3)
 

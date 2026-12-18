@@ -55,6 +55,7 @@ spec:
               value: "0BpHzFUP68dOSodTVsUjUuTSuP0AZjpa"
             # Secrets for the dedicated addon clients, provisioned by the 2.7.0 migration.
             # Must match the client secret configured in the respective addon chart.
+            # Example values only. Generate your own secrets for any shared or production environment.
             - name: ADF_KEYCLOAK_LOGIN_CLIENTSECRET
               value: "IQzr2Zf8dNOWHBB0CsXQTv4pCYGeiyBI"
             - name: SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET
