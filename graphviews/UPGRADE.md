@@ -30,9 +30,12 @@ change of the GraphViews values.
     - Otherwise, create a Secret for GraphViews. If the existing Secret is shared with other applications, keep it
       referenced and add the new Secret through `extraEnvFrom`, so that the client secret is not exposed to them.
 
+      Write the value of `GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET` to a file that only you can read, so that it does not
+      end up in the shell history, and create the Secret from the file:
+
       ```bash
       kubectl create secret generic graphviews-keycloak-client --namespace graphviews \
-        --from-literal=GRAPHVIEWS_OAUTH2_CLIENT_SECRET='<value of GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET>'
+        --from-file=GRAPHVIEWS_OAUTH2_CLIENT_SECRET=./client-secret
       ```
 
 2. Update your values file:

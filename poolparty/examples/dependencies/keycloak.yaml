@@ -54,14 +54,23 @@ spec:
             - name: RECOMMENDER_KEYCLOAK_LOGIN_CLIENTSECRET
               value: "0BpHzFUP68dOSodTVsUjUuTSuP0AZjpa"
             # Secrets for the dedicated addon clients, provisioned by the 2.7.0 migration.
-            # Must match the client secret configured in the respective addon chart.
-            # Example values only. Generate your own secrets for any shared or production environment.
+            # They are read from the "keycloak-addon-clients" Secret, see README.md in this folder.
+            # Each value must match the client secret configured in the respective addon chart.
             - name: ADF_KEYCLOAK_LOGIN_CLIENTSECRET
-              value: "IQzr2Zf8dNOWHBB0CsXQTv4pCYGeiyBI"
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-addon-clients
+                  key: ADF_KEYCLOAK_LOGIN_CLIENTSECRET
             - name: SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET
-              value: "j4Rd2K4sRbKtaLkF9BjiV37itZvDrFCS"
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-addon-clients
+                  key: SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET
             - name: GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET
-              value: "Ijc0IlqsrYKnEgmR8DTv4kKTdHlf6Xan"
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-addon-clients
+                  key: GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET
             # Optional: group paths that receive the addon "user" client role during the 2.7.0 migration.
             # When omitted, the migration falls back to /ADF_Users, /SemanticWorkbench_Users and /GraphViews_Users.
             # - name: ADF_MIGRATION_USER_GROUP_PATH

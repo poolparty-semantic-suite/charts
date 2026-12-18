@@ -60,9 +60,9 @@ The migration follows the same steps as described in [Helm Chart 1.0.0 (App 10.3
 3. Scale down Graph Modeling to `0` and Keycloak to `1` replica.
 4. Bump the Keycloak image to `2.7.0`, apply the changes and trace the log until the migration completes.
 5. Scale Keycloak back to the desired number of replicas.
-6. Update the Graph Modeling chart to `2.0.0` and scale it back.
-7. Update the Mirror App chart to `1.2.1`. Mirror App `2.7.0` does not work with Graph Modeling `10.4`: it cannot
-   identify the selected project and shows an "Access Denied" message.
+6. Update the Mirror App chart to `1.2.1` while Graph Modeling is still scaled down. Mirror App `2.7.0` does not work
+   with Graph Modeling `10.4`: it cannot identify the selected project and shows an "Access Denied" message.
+7. Update the Graph Modeling chart to `2.0.0` and scale it back.
 8. Update the addon charts and configure their dedicated client secrets. Refer to the migration guides of
    [ADF](../adf/UPGRADE.md), [Semantic Workbench](../workbench/UPGRADE.md) and [GraphViews](../graphviews/UPGRADE.md).
 

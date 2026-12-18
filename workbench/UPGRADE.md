@@ -32,9 +32,12 @@ new client secret, a change of the Semantic Workbench values and a licence with 
     - Otherwise, create a Secret for Semantic Workbench. If the existing Secret is shared with other applications, keep
       it referenced and add the new Secret through `extraEnvFrom`, so that the client secret is not exposed to them.
 
+      Write the value of `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET` to a file that only you can read, so that it
+      does not end up in the shell history, and create the Secret from the file:
+
       ```bash
       kubectl create secret generic semantic-workbench-keycloak-client --namespace semantic-workbench \
-        --from-literal=WORKBENCH_OAUTH2_CLIENT_SECRET='<value of SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET>'
+        --from-file=WORKBENCH_OAUTH2_CLIENT_SECRET=./client-secret
       ```
 
 2. Update your values file:
@@ -105,6 +108,9 @@ new client secret, a change of the Semantic Workbench values and a licence with 
 
 `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` - Semantic Workbench no longer reads this property. Use
                                                                 `WORKBENCH_OAUTH2_CLIENT_SECRET` instead.
+
+`spring.security.oauth2.client.registration.ppt.*` - the whole registration of the shared `ppt` client is removed.
+                                                    Remove any overrides of these properties.
 
 ### User Authorization
 

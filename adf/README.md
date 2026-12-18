@@ -76,14 +76,25 @@ configuration:
   properties:
     POOLPARTY_URL: http://poolparty.example.com
     KEYCLOAK_PUBLIC_URL: https://keycloak.example.com/auth
-    KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
-    ADF_OAUTH2_CLIENT_SECRET: <adf-client-secret>
+    KEYCLOAK_INTERNAL_URL: http://keycloak.keycloak:8080/auth
+  propertiesOverrides:
+    existingSecret: adf-keycloak-client
 ```
 
 > [!NOTE]
 > Starting with ADF `1.10` (chart `2.0.0`), ADF authenticates with its own dedicated `adf` Keycloak client, provisioned
-> by `poolparty-keycloak` `2.7.0`. The `ADF_OAUTH2_CLIENT_SECRET` must match the `ADF_KEYCLOAK_LOGIN_CLIENTSECRET`
-> configured in Keycloak. It is recommended to provide it through `configuration.propertiesOverrides.existingSecret`.
+> by `poolparty-keycloak` `2.7.0`. Provide the client secret as `ADF_OAUTH2_CLIENT_SECRET` in a Secret, not in
+> `configuration.properties`, which the chart renders into a ConfigMap. The value must match the
+> `ADF_KEYCLOAK_LOGIN_CLIENTSECRET` configured in Keycloak. Write it to a file that only you can read, then create the
+> Secret from the file in the namespace where ADF is installed (`adf` in the command above). Skip the first command
+> if the namespace already exists:
+>
+> ```shell
+> kubectl create namespace adf
+> kubectl create secret generic adf-keycloak-client --namespace adf \
+>   --from-file=ADF_OAUTH2_CLIENT_SECRET=./adf-client-secret
+> ```
+>
 > Users need the `user` role of the `adf` client in order to access ADF. See the [Migration Guide](UPGRADE.md).
 
 ### Provisioning Additional Properties and Settings

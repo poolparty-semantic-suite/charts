@@ -102,17 +102,26 @@ configuration:
     POOLPARTY_URL: http://poolparty.example.com
     POOLPARTY_LICENSE_PATH: /usr/share/semantic-workbench/licenses/
     KEYCLOAK_PUBLIC_URL: https://keycloak.example.com/auth
-    KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
-    WORKBENCH_OAUTH2_CLIENT_SECRET: <semantic-workbench-client-secret>
+    KEYCLOAK_INTERNAL_URL: http://keycloak.keycloak:8080/auth
     SPRING_DATASOURCE_URL: jdbc:sqlite:/app/data/sqlite_semantic_workbench.db
+  propertiesOverrides:
+    existingSecret: semantic-workbench-keycloak-client
 ```
 
 > [!NOTE]
 > Starting with Semantic Workbench `2.6` (chart `2.0.0`), the application authenticates with its own dedicated
-> `semantic-workbench` Keycloak client, provisioned by `poolparty-keycloak` `2.7.0`. The `WORKBENCH_OAUTH2_CLIENT_SECRET`
-> must match the `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET` configured in Keycloak. It is recommended to provide it
-> through `configuration.propertiesOverrides.existingSecret`. Users need the `user` role of the `semantic-workbench`
-> client in order to access the application. See the [Migration Guide](UPGRADE.md).
+> `semantic-workbench` Keycloak client, provisioned by `poolparty-keycloak` `2.7.0`. Provide the client secret as
+> `WORKBENCH_OAUTH2_CLIENT_SECRET` in a Secret, not in `configuration.properties`, which the chart renders into a
+> ConfigMap. The value must match the `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET` configured in Keycloak. Write it
+> to a file that only you can read, then create the Secret from the file:
+>
+> ```shell
+> kubectl create secret generic semantic-workbench-keycloak-client \
+>   --from-file=WORKBENCH_OAUTH2_CLIENT_SECRET=./semantic-workbench-client-secret
+> ```
+>
+> Users need the `user` role of the `semantic-workbench` client in order to access the application. See the
+> [Migration Guide](UPGRADE.md).
 
 Then install with:
 

@@ -9,6 +9,15 @@ for proper communication with PoolParty and Keycloak.
 
 ## Installation
 
-```shell
-helm upgrade --install --values values.yaml adf poolparty-semantic-suite/semantic-workbench
-```
+1. Create the Secret with the client secret. Write the value of `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET`
+   configured in Keycloak to a file that only you can read, then run:
+
+   ```shell
+   kubectl create secret generic semantic-workbench-keycloak-client --from-file=WORKBENCH_OAUTH2_CLIENT_SECRET=./client-secret
+   ```
+
+2. Install the chart:
+
+   ```shell
+   helm upgrade --install --values values.yaml semantic-workbench poolparty-semantic-suite/semantic-workbench
+   ```

@@ -31,5 +31,6 @@ configuration:
   # The client secret is provided through a Secret, so it is not stored in the generated ConfigMap.
   # Create it before installing, with the value of
   # GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET configured in Keycloak:
-  #   kubectl create secret generic graphviews-keycloak-client --from-literal=GRAPHVIEWS_OAUTH2_CLIENT_SECRET='<client secret>'
+  #   kubectl create secret generic graphviews-keycloak-client --from-file=GRAPHVIEWS_OAUTH2_CLIENT_SECRET=./client-secret
+  # See README.md in this folder.
   existingSecret: graphviews-keycloak-client
