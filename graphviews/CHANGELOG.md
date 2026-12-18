@@ -12,6 +12,8 @@
   [examples](./examples) for more details.
 - Documented the optional `GRAPHVIEWS_BASIC_AUTH_ENABLED` and `GRAPHVIEWS_SECURITY_FILTER_DISABLED` configurations.
 - Added [examples](./examples) with the minimal set of configurations.
+- The chart fails with an error when the removed `PP_USERNAME` or `PP_PASSWORD` is set in `configuration.properties` or
+  `extraEnv`.
 
 ## Version 0.2.2
 

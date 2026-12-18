@@ -10,6 +10,8 @@
   is replaced by `ADF_OAUTH2_CLIENT_SECRET`. Check the [Migration Guide](./UPGRADE.md) or the [examples](./examples)
   for more details.
 - Documented the optional `ADF_SECURITY_BASIC_AUTH_ENABLED` configuration.
+- The chart fails with an error when the removed `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` is set in
+  `configuration.properties` or `extraEnv`.
 
 ## Version 1.1.2
 
