@@ -15,11 +15,12 @@ visualizations support informed decision-making and can be downloaded or shared 
 
 # Versioning
 
-The Helm chart follows [Semantic Versioning v2](https://semver.org/) so any breaking changes will be rolled out only in
-MAJOR versions of the chart.
+The Helm chart follows [Semantic Versioning v2](https://semver.org/). While the chart is in the initial `0.x`
+development phase, breaking changes can be rolled out in MINOR versions (for example `0.2.x` -> `0.3.0`). From version
+`1.0.0` onwards, breaking changes will be rolled out only in MAJOR versions of the chart.
 
-Please, always check out the migration guides in [UPGRADE.md](UPGRADE.md), before switching to another major version of
-the Helm chart.
+Please, always check out the migration guides in [UPGRADE.md](UPGRADE.md), before switching to another major version (or
+minor version while in `0.x`) of the Helm chart.
 
 The chart has its own version, and it's not the same as the version of GraphViews.
 The table bellow highlights the version mapping between the Helm chart and GraphViews.
@@ -28,6 +29,7 @@ The table bellow highlights the version mapping between the Helm chart and Graph
 |--------------------|--------------------|-------|
 | 0.1.x              | 1.0.0              |       |
 | 0.2.x              | 1.0.x              |       |
+| 0.3.x              | 1.1.x              | ⚠️ Keycloak 2.7.0 and configuration changes |
 
 # Prerequisites
 

@@ -1,6 +1,6 @@
 # Graph Modeling (PoolParty) Helm Chart Changelog
 
-## Version 1.2.0
+## Version 2.0.0
 
 > [!CAUTION]
 > This version requires Keycloak **2.7.0**. Check the [Migration Guide](./UPGRADE.md) for more details.

@@ -3,11 +3,12 @@
 > [!CAUTION]
 > If you are migrating from old version of the chart, please read through the document. You need to run the migrations
 > for the Elasticsearch and Keycloak, depending on the versions you are using.  
-> See sections `Helm Chart 0.3.0 (App 10.2)` and `Helm Chart 1.0.0 (App 10.3)`.
+> See sections [Helm Chart 0.3.0 (App 10.2)](#helm-chart-030-app-102),
+> [Helm Chart 1.0.0 (App 10.3)](#helm-chart-100-app-103) and [Helm Chart 2.0.0 (App 10.4)](#helm-chart-200-app-104).
 
-## Helm Chart 1.2.0 (App 10.4)
+## Helm Chart 2.0.0 (App 10.4)
 
-Version **1.2.0** of the chart updates Graph Modeling (PoolParty) to **10.4.0**. It requires the custom **Keycloak image**
+Version **2.0.0** of the chart updates Graph Modeling (PoolParty) to **10.4.0**. It requires the custom **Keycloak image**
 to be updated to **2.7.0**.
 
 Keycloak **2.7.0** automatically provisions dedicated clients for the addons - `adf`, `semantic-workbench` and
@@ -56,7 +57,7 @@ The migration follows the same steps as described in [Helm Chart 1.0.0 (App 10.3
 2. Scale down Graph Modeling to `0` and Keycloak to `1` replica.
 3. Bump the Keycloak image to `2.7.0`, apply the changes and trace the log until the migration completes.
 4. Scale Keycloak back to the desired number of replicas.
-5. Update the Graph Modeling chart to `1.2.0` and scale it back.
+5. Update the Graph Modeling chart to `2.0.0` and scale it back.
 6. Update the addon charts and configure their dedicated client secrets. Refer to the migration guides of
    [ADF](../adf/UPGRADE.md), [Semantic Workbench](../workbench/UPGRADE.md) and [GraphViews](../graphviews/UPGRADE.md).
 
