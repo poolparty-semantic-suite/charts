@@ -7,8 +7,8 @@
 
 - Bumped the version of the ADF application to `1.10.0`.
 - ADF now uses its own dedicated `adf` Keycloak client. `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET`
-  is replaced by `ADF_OAUTH2_CLIENT_SECRET`. Check the [Migration Guide](./UPGRADE.md) or the [examples](./examples)
-  for more details.
+  was removed and is no longer read. Set `ADF_OAUTH2_CLIENT_SECRET` instead. Check the [Migration Guide](./UPGRADE.md)
+  or the [examples](./examples) for more details.
 - Documented the optional `ADF_SECURITY_BASIC_AUTH_ENABLED` configuration.
 - The chart fails with an error when the removed `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` is set in
   `configuration.properties` or `extraEnv`.

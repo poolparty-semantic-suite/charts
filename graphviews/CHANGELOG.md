@@ -7,9 +7,9 @@
 
 - Updates the GraphViews application version to `1.1.0`.
 - GraphViews now uses its own dedicated `graphviews` Keycloak client. The static PoolParty credentials (`PP_USERNAME`,
-  `PP_PASSWORD`) are replaced by Keycloak configuration (`KEYCLOAK_PUBLIC_URL`, `KEYCLOAK_INTERNAL_URL`,
-  `KEYCLOAK_REALM`, `GRAPHVIEWS_OAUTH2_CLIENT_SECRET`). Check the [Migration Guide](./UPGRADE.md) or the
-  [examples](./examples) for more details.
+  `PP_PASSWORD`) were removed and are no longer read. Configure Keycloak instead (`KEYCLOAK_PUBLIC_URL`,
+  `KEYCLOAK_INTERNAL_URL`, `KEYCLOAK_REALM`, `GRAPHVIEWS_OAUTH2_CLIENT_SECRET`). Check the
+  [Migration Guide](./UPGRADE.md) or the [examples](./examples) for more details.
 - Documented the optional `GRAPHVIEWS_BASIC_AUTH_ENABLED` and `GRAPHVIEWS_SECURITY_FILTER_DISABLED` configurations.
 - Added [examples](./examples) with the minimal set of configurations.
 - The chart fails with an error when the removed `PP_USERNAME` or `PP_PASSWORD` is set in `configuration.properties` or
