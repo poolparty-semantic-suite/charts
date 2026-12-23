@@ -13,8 +13,12 @@ for proper communication with PoolParty and Keycloak.
    to a file that only you can read, then run:
 
    ```shell
+   perl -pi -e 'chomp' ./client-secret
    kubectl create secret generic adf-keycloak-client --from-file=ADF_OAUTH2_CLIENT_SECRET=./client-secret
    ```
+
+   The `perl` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+   part of the secret, and Keycloak would reject it.
 
 2. Install the chart:
 

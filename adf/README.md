@@ -91,9 +91,13 @@ configuration:
 >
 > ```shell
 > kubectl create namespace adf
+> perl -pi -e 'chomp' ./adf-client-secret
 > kubectl create secret generic adf-keycloak-client --namespace adf \
 >   --from-file=ADF_OAUTH2_CLIENT_SECRET=./adf-client-secret
 > ```
+>
+> The `perl` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+> part of the secret, and Keycloak would reject it.
 >
 > Users need the `user` role of the `adf` client in order to access ADF. See the [Migration Guide](UPGRADE.md).
 

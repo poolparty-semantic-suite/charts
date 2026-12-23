@@ -36,9 +36,13 @@ new client secret, a change of the Semantic Workbench values and a licence with 
       does not end up in the shell history, and create the Secret from the file:
 
       ```bash
+      perl -pi -e 'chomp' ./client-secret
       kubectl create secret generic semantic-workbench-keycloak-client --namespace semantic-workbench \
         --from-file=WORKBENCH_OAUTH2_CLIENT_SECRET=./client-secret
       ```
+
+      The `perl` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+      part of the secret, and Keycloak would reject it.
 
 2. Update your values file:
     - Remove `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` wherever you set it for Semantic Workbench:

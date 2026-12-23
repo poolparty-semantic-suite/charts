@@ -37,14 +37,24 @@ via `ADF_KEYCLOAK_LOGIN_CLIENTSECRET`, `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENT
 `GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET` and must match the secrets configured in the respective addon charts.
 
 The example reads these three secrets from the `keycloak-addon-clients` Secret. Create it before you apply the
-example. Generate a random value for each client, for example with `openssl rand -hex 16`, and keep the values in
-files that only you can read:
+example. Generate a random value for each client and keep the values in files that only you can read:
 
 ```shell
+(
+  umask 077
+  for client in adf semantic-workbench graphviews; do
+    openssl rand -hex 16 | tr -d '\n' > "./${client}-client-secret"
+  done
+)
+
 kubectl create secret generic keycloak-addon-clients \
   --from-file=ADF_KEYCLOAK_LOGIN_CLIENTSECRET=./adf-client-secret \
   --from-file=SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET=./semantic-workbench-client-secret \
   --from-file=GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET=./graphviews-client-secret
 ```
+
+> [!IMPORTANT]
+> The files must not end with a line break, which is why the example removes it with `tr -d '\n'`. `kubectl` stores a
+> line break as part of the secret, and Keycloak then fails to import the realm and does not start.
 
 Use the same files when you create the client Secrets of ADF, Semantic Workbench and GraphViews.

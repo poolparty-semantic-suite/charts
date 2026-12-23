@@ -34,9 +34,13 @@ change of the GraphViews values.
       end up in the shell history, and create the Secret from the file:
 
       ```bash
+      perl -pi -e 'chomp' ./client-secret
       kubectl create secret generic graphviews-keycloak-client --namespace graphviews \
         --from-file=GRAPHVIEWS_OAUTH2_CLIENT_SECRET=./client-secret
       ```
+
+      The `perl` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+      part of the secret, and Keycloak would reject it.
 
 2. Update your values file:
     - Remove `PP_USERNAME` and `PP_PASSWORD` wherever you set them for GraphViews: `configuration.properties`,

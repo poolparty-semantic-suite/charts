@@ -33,9 +33,13 @@ ADF values.
       in the shell history, and create the Secret from the file:
 
       ```bash
+      perl -pi -e 'chomp' ./client-secret
       kubectl create secret generic adf-keycloak-client --namespace adf \
         --from-file=ADF_OAUTH2_CLIENT_SECRET=./client-secret
       ```
+
+      The `perl` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+      part of the secret, and Keycloak would reject it.
 
 2. Update your values file:
     - Remove `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` wherever you set it for ADF:

@@ -116,9 +116,13 @@ configuration:
 > to a file that only you can read, then create the Secret from the file:
 >
 > ```shell
+> perl -pi -e 'chomp' ./semantic-workbench-client-secret
 > kubectl create secret generic semantic-workbench-keycloak-client \
 >   --from-file=WORKBENCH_OAUTH2_CLIENT_SECRET=./semantic-workbench-client-secret
 > ```
+>
+> The `perl` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+> part of the secret, and Keycloak would reject it.
 >
 > Users need the `user` role of the `semantic-workbench` client in order to access the application. See the
 > [Migration Guide](UPGRADE.md).
