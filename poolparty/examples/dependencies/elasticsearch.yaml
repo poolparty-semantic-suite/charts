@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: elasticsearch
-          image: ontotext/poolparty-elasticsearch:9.5.7
+          image: ontotext/poolparty-elasticsearch:9.6.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

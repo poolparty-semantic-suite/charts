@@ -1,5 +1,26 @@
 # Graph Modeling (PoolParty) Helm Chart Changelog
 
+## Version 2.0.0
+
+> [!CAUTION]
+> This version requires Keycloak **2.7.0**. Check the [Migration Guide](./UPGRADE.md) for more details.
+
+- Updates Graph Modeling (PoolParty) to **10.4.0**. The dependencies are also updated, Keycloak to **2.7.0** and
+  Elasticsearch to **9.6.0**.
+- Added the dedicated addon client secrets (`ADF_KEYCLOAK_LOGIN_CLIENTSECRET`,
+  `SEMANTIC_WORKBENCH_KEYCLOAK_LOGIN_CLIENTSECRET`, `GRAPHVIEWS_KEYCLOAK_LOGIN_CLIENTSECRET`) to the Keycloak example.
+- Documented the optional Keycloak 2.7.0 migration configurations (`*_MIGRATION_USER_GROUP_PATH`,
+  `*_MIGRATION_USERS`).
+- Graph Modeling 10.4 changes that affect operators and API clients:
+  - The Taxonomy Advisor REST endpoints (`/taxonomyadvisor/*`, `/thesaurus/getConceptBasicData`) are removed.
+  - `POST`/`GET /PoolParty/api/indexbuilder/{project}/refresh` is deprecated. Use
+    `POST /extractor/api/indexbuilder/{project}/refresh` instead.
+  - The GraphViews and Semantic Workbench service accounts can list projects across all project groups, still subject
+    to `PROJECT_READ` and the requested filters (`poolparty.api.projects.listing.serviceAccountGroupBypass.enabled`,
+    default `true`). Set it to `false` to keep the caller-group restrictions.
+  - New optional settings: `poolparty.session.audit.logging.enabled` (default `false`) and
+    `poolparty.tagger.asyncResultFileThreshold` (default 10 MiB).
+
 ## Version 1.1.3
 
 - Updates Graph Modeling (PoolParty) to **10.3.4**. The dependencies are also updated, Keycloak to **2.6.3** and

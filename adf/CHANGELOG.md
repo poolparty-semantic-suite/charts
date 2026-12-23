@@ -1,5 +1,18 @@
 # ADF Helm Chart Changelog
 
+## Version 2.0.0
+
+> [!CAUTION]
+> This version requires configuration changes and `poolparty-keycloak` **2.7.0**.
+
+- Bumped the version of the ADF application to `1.10.0`.
+- ADF now uses its own dedicated `adf` Keycloak client. `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET`
+  was removed and is no longer read. Set `ADF_OAUTH2_CLIENT_SECRET` instead. Check the [Migration Guide](./UPGRADE.md)
+  or the [examples](./examples) for more details.
+- Documented the optional `ADF_SECURITY_BASIC_AUTH_ENABLED` configuration.
+- The chart fails with an error when the removed `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` is set in
+  `configuration.properties` or `extraEnv`.
+
 ## Version 1.1.2
 
 - Bumped the version of the ADF application to `1.9.1`.

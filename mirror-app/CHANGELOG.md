@@ -1,5 +1,14 @@
 # Mirror App Helm Chart Changelog
 
+## Version 1.2.1
+
+- Updates the version of the Mirror App image to `2.7.1`.
+
+  Fixes a compatibility issue with Graph Modeling (PoolParty) `10.4.0`, caused by the missing `openProject` field in
+  the session configuration endpoint (`/PoolParty/!/javascript/config`). The issue resulted in an HTTP 500 response
+  (`KeyError: 'openProject'`) and an "Access Denied" message in the UI. The new version also patches security
+  vulnerabilities in the container and application dependencies.
+
 ## Version 1.2.0
 
 - Updates the version of the Mirror App image to `2.7.0`.

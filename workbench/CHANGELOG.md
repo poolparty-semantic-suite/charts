@@ -1,5 +1,19 @@
 # Semantic Workbench Helm Chart Changelog
 
+## Version 2.0.0
+
+> [!CAUTION]
+> This version requires configuration changes and `poolparty-keycloak` **2.7.0**.
+
+- Bumped the version of the Semantic Workbench application to `2.6.1`.
+- Semantic Workbench now uses its own dedicated `semantic-workbench` Keycloak client.
+  `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` was removed and is no longer read. Set
+  `WORKBENCH_OAUTH2_CLIENT_SECRET` instead. Check the [Migration Guide](./UPGRADE.md) or the [examples](./examples) for
+  more details.
+- Documented the optional `WORKBENCH_SECURITY_BASIC_AUTH_ENABLED` configuration.
+- The chart fails with an error when the removed `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_PPT_CLIENTSECRET` is set in
+  `configuration.properties` or `extraEnv`.
+
 ## Version 1.1.2
 
 - Bumped the version of the Semantic Workbench application to `2.5.1`.

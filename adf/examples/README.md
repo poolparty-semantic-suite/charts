@@ -9,6 +9,19 @@ for proper communication with PoolParty and Keycloak.
 
 ## Installation
 
-```shell
-helm upgrade --install --values values.yaml adf poolparty-semantic-suite/adf
-```
+1. Create the Secret with the client secret. Write the value of `ADF_KEYCLOAK_LOGIN_CLIENTSECRET` configured in Keycloak
+   to a file that only you can read, then run:
+
+   ```shell
+   (umask 077; tr -d '\n' < ./client-secret > ./client-secret.tmp && mv ./client-secret.tmp ./client-secret)
+   kubectl create secret generic adf-keycloak-client --from-file=ADF_OAUTH2_CLIENT_SECRET=./client-secret
+   ```
+
+   The `tr` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+   part of the secret, and Keycloak would reject it.
+
+2. Install the chart:
+
+   ```shell
+   helm upgrade --install --values values.yaml adf poolparty-semantic-suite/adf
+   ```

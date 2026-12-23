@@ -1,8 +1,8 @@
 # Helm Chart for ADF
 
 [![CI - Pull Request](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml/badge.svg)](https://github.com/poolparty-semantic-suite/charts/actions/workflows/pull-request.yml)
-![Version: 1.1.2](https://img.shields.io/badge/Version-1.1.2-informational?style=flat-square)
-![AppVersion: 1.9.1](https://img.shields.io/badge/AppVersion-1.9.1-informational?style=flat-square)
+![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square)
+![AppVersion: 1.10.0](https://img.shields.io/badge/AppVersion-1.10.0-informational?style=flat-square)
 
 Welcome to the official [Helm](https://helm.sh/) chart repository for
 [ADF](https://help.poolparty.biz/en/poolparty-application-development-framework-documentation.html)! 
@@ -25,10 +25,11 @@ the Helm chart.
 The chart has it's own version and it's not the same as the version of ADF.
 The table bellow highlights the version mapping between the Helm chart and ADF.
 
-| Helm chart version | ADF version | Notes                    |
-|--------------------|-------------|--------------------------|
-| 0.1.x              | 1.8.x       |                          |
-| 1.0.x              | 1.9.x       | ⚠️ Configuration changes |
+| Helm chart version | ADF version | Notes                                       |
+|--------------------|-------------|---------------------------------------------|
+| 0.1.x              | 1.8.x       |                                             |
+| 1.0.x              | 1.9.x       | ⚠️ Configuration changes                    |
+| 2.0.x              | 1.10.x      | ⚠️ Keycloak 2.7.0 and configuration changes |
 
 # Prerequisites
 
@@ -74,9 +75,32 @@ The configurations are provided as environment variables to the application, whe
 configuration:
   properties:
     POOLPARTY_URL: http://poolparty.example.com
-    KEYCLOAK_PUBLIC_URL: http://keycloak.example.com/auth
-    KEYCLOAK_INTERNAL_URL: http://keycloak-service.keycloak:8080/auth
+    KEYCLOAK_PUBLIC_URL: https://keycloak.example.com/auth
+    KEYCLOAK_INTERNAL_URL: http://keycloak.keycloak:8080/auth
+  propertiesOverrides:
+    existingSecret: adf-keycloak-client
 ```
+
+> [!NOTE]
+> Starting with ADF `1.10` (chart `2.0.0`), ADF authenticates with its own dedicated `adf` Keycloak client, provisioned
+> by `poolparty-keycloak` `2.7.0`. Provide the client secret as `ADF_OAUTH2_CLIENT_SECRET` in a Secret, not in
+> `configuration.properties`, which the chart renders into a ConfigMap. The value must match the
+> `ADF_KEYCLOAK_LOGIN_CLIENTSECRET` configured in Keycloak. Write it to a file that only you can read, then create the
+> Secret from the file in the namespace where ADF is installed (`adf` in the command above). Skip the first command
+> if the namespace already exists:
+>
+> ```shell
+> kubectl create namespace adf
+> (umask 077; tr -d '\n' < ./adf-client-secret > ./adf-client-secret.tmp \
+>   && mv ./adf-client-secret.tmp ./adf-client-secret)
+> kubectl create secret generic adf-keycloak-client --namespace adf \
+>   --from-file=ADF_OAUTH2_CLIENT_SECRET=./adf-client-secret
+> ```
+>
+> The `tr` command removes the line break that most editors add at the end of a file. `kubectl` would store it as
+> part of the secret, and Keycloak would reject it.
+>
+> Users need the `user` role of the `adf` client in order to access ADF. See the [Migration Guide](UPGRADE.md).
 
 ### Provisioning Additional Properties and Settings
 
