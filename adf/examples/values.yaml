@@ -21,7 +21,7 @@ configuration:
   # The client secret is provided through a Secret, so it is not stored in the generated ConfigMap.
   # Create it before installing, with the value of
   # ADF_KEYCLOAK_LOGIN_CLIENTSECRET configured in Keycloak:
-  #   perl -pi -e 'chomp' ./client-secret
+  #   (umask 077; tr -d '\n' < ./client-secret > ./client-secret.tmp && mv ./client-secret.tmp ./client-secret)
   #   kubectl create secret generic adf-keycloak-client --from-file=ADF_OAUTH2_CLIENT_SECRET=./client-secret
   # See README.md in this folder.
   propertiesOverrides:
